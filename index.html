@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LA PIEDRA ROLEPLAY</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body {
+      background: radial-gradient(circle at top, #010312 0%, #021a3a 40%, #000 100%);
+      color: #fff;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    /* Fondo animado */
+    .particles {position:fixed;top:0;left:0;width:100%;height:100%;overflow:hidden;z-index:0;}
+    .particle {
+      position:absolute;width:10px;height:10px;background:rgba(0,204,255,0.6);
+      border-radius:50%;animation:float 10s infinite ease-in-out;
+    }
+    @keyframes float {
+      0%{transform:translateY(0);opacity:.9;}
+      50%{transform:translateY(-100vh);opacity:.3;}
+      100%{transform:translateY(0);opacity:.9;}
+    }
+
+    header {position:relative;z-index:2;padding-top:60px;animation:fadeIn 2s ease;}
+    header img {width:260px;filter:drop-shadow(0 0 30px #00eaff);animation:glow 3s ease-in-out infinite alternate;}
+    @keyframes glow {from{filter:drop-shadow(0 0 10px #00eaff);}to{filter:drop-shadow(0 0 40px #00ffff);} }
+
+    nav {
+      margin:40px auto;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;z-index:3;position:relative;
+    }
+    nav button {
+      border: 2px solid #00eaff;
+      border-radius: 50px;
+      padding: 14px 28px;
+      font-weight: 600;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: rgba(0,238,255,0.1);
+      color: #00eaff;
+      box-shadow: 0 0 10px #00eaff55;
+    }
+    nav button:hover {
+      background-color:#00eaff;
+      color:#000;
+      transform:scale(1.1);
+      box-shadow:0 0 20px #00eaff;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      z-index: 2;
+      position: relative;
+      display: none;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    section.active {
+      display: block;
+      opacity: 1;
+    }
+
+    h2 {font-family:'Orbitron',sans-serif;letter-spacing:1px;margin-bottom:25px;text-shadow:0 0 10px #00ffff;}
+    ul {list-style:none;text-align:left;}
+    ul li {margin:10px 0;padding:10px;background:rgba(0,255,255,0.05);border-left:3px solid #00eaff;border-radius:5px;}
+
+    form {
+      display:flex;flex-direction:column;gap:15px;max-width:500px;margin:0 auto;
+      background:rgba(0,255,255,0.05);padding:20px;border-radius:15px;border:1px solid #00eaff;
+      box-shadow:0 0 10px #00eaff44;
+    }
+    input, textarea {
+      padding:12px;border:none;border-radius:10px;background:rgba(255,255,255,0.1);
+      color:white;font-size:15px;resize:none;
+    }
+    button.send {
+      background:#00eaff;color:#000;font-weight:bold;border:none;padding:12px;
+      border-radius:30px;cursor:pointer;transition:.3s;
+    }
+    button.send:hover {box-shadow:0 0 20px #00eaff;transform:scale(1.05);}
+
+    .proximamente {
+      font-size:2rem;
+      color:#00eaff;
+      text-shadow:0 0 25px #00ffff,0 0 50px #00ffff;
+      margin-top:40px;
+      animation:pulse 2s infinite alternate;
+    }
+    @keyframes pulse {from{opacity:0.7;}to{opacity:1;transform:scale(1.1);} }
+
+    footer {
+      margin-top:50px;
+      padding:20px;
+      font-size:14px;
+      color:#ccc;
+      background:rgba(0,0,0,0.3);
+      border-top:1px solid #00eaff33;
+    }
+
+    /* 🎵 Botón de música */
+    #musicControl {
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      background:#00eaff;
+      border:none;
+      border-radius:50%;
+      width:60px;
+      height:60px;
+      color:#000;
+      font-size:24px;
+      cursor:pointer;
+      box-shadow:0 0 15px #00eaff;
+      z-index:10;
+      transition:transform .3s ease;
+    }
+    #musicControl:hover {
+      transform:scale(1.15);
+      box-shadow:0 0 25px #00ffff;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- 🎇 Fondo animado -->
+<div class="particles">
+  <div class="particle" style="top:90%;left:20%;animation-delay:0s;"></div>
+  <div class="particle" style="top:70%;left:80%;animation-delay:2s;"></div>
+  <div class="particle" style="top:40%;left:40%;animation-delay:4s;"></div>
+</div>
+
+<!-- 🎵 Música local -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🔘 Botón control musical -->
+<button id="musicControl">🎵</button>
+
+<header>
+  <img src="SIN_FONDO.png" alt="Logo LA PIEDRA ROLEPLAY">
+  <h1>LA PIEDRA ROLEPLAY</h1>
+</header>
+
+<nav>
+  <button onclick="showSection('inicio')">Inicio</button>
+  <button onclick="showSection('reglas')">Reglas</button>
+  <button onclick="showSection('staff')">Staff</button>
+  <button onclick="showSection('contacto')">Contacto</button>
+</nav>
+
+<section id="inicio" class="active">
+  <h2>Bienvenido a La Piedra Roleplay</h2>
+  <p>Un servidor MTA inspirado en la verdadera experiencia de rol. Vive, trabaja, compra vehículos, crea historias y disfruta de la comunidad.</p>
+  <div class="proximamente">💎 IP: Próximamente 💎<br>🌴 Discord: Próximamente 🌴</div>
+</section>
+
+<section id="reglas">
+  <h2>Reglas Básicas</h2>
+  <ul>
+    <li>Respetar a todos los jugadores y al staff del servidor.</li>
+    <li>Prohibido el uso de hacks o cheats.</li>
+    <li>No hacer PowerGaming, MetaGaming ni DeathMatch.</li>
+    <li>Evitar spam, flood y lenguaje tóxico.</li>
+    <li>Usar nombres realistas (no IC con OOC).</li>
+    <li>Respetar zonas de rol y eventos oficiales.</li>
+    <li>No rolear sin consentimiento o abusar de bugs.</li>
+    <li>Reportar problemas directamente al staff.</li>
+  </ul>
+</section>
+
+<section id="staff">
+  <h2>Contacto con el Staff</h2>
+  <p>¿Tienes dudas o sugerencias? Envíanos un mensaje:</p>
+  <form action="https://formsubmit.co/pauloytgamer79@gmail.com" method="POST">
+    <input type="text" name="name" placeholder="Tu nombre" required>
+    <input type="email" name="email" placeholder="Tu correo" required>
+    <textarea name="message" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+    <button type="submit" class="send">Enviar Mensaje</button>
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="index.html">
+  </form>
+</section>
+
+<section id="contacto">
+  <h2>Información de Contacto</h2>
+  <p>📧 <b>Correo:</b> pauloytgamer79@gmail.com</p>
+  <p>🎮 <b>Discord:</b> <span style="color:#00eaff;">Próximamente</span></p>
+</section>
+
+<footer>
+  © 2025 LA PIEDRA ROLEPLAY — Diseñado por Paukz & Salsita 💎
+</footer>
+
+<script>
+const sections = document.querySelectorAll('section');
+function showSection(id) {
+  sections.forEach(sec => sec.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* 🎵 Control de música */
+const music = document.getElementById('bgMusic');
+const btn = document.getElementById('musicControl');
+let playing = false;
+
+btn.addEventListener('click', () => {
+  if (!playing) {
+    music.play().catch(()=>alert("Dale play manual si el navegador bloquea el sonido 😉"));
+    btn.textContent = "⏸️";
+    playing = true;
+  } else {
+    music.pause();
+    btn.textContent = "🎵";
+    playing = false;
+  }
+});
+</script>
+
+</body>
+</html>
